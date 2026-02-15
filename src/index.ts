@@ -10,7 +10,7 @@ app.use(session(
     {
         secret: "asdfasdfasdf",
         resave: false,
-        saveUninitialized: false,
+        saveUninitialized:true,
         cookie: { maxAge: 60 * 60 * 1000 } ,
     }
 ))
@@ -31,6 +31,6 @@ app.use("/auth", router);
 mongoose.connect(process.env.MONGO_URI!).then(() => {
     console.log("db connected");
     app.listen(PORT, () => {
-        console.log("Server is listening ");
+        console.log("Server is listening " + PORT);
     })
 })
